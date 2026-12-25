@@ -1,7 +1,7 @@
 // Everything about YOU lives here. Edit this file and every page updates.
 export const site = {
   name: 'Richard Morand',
-  headline: 'Aiming to showcase ideas through trial and errors.',
+  headline: 'Aiming to showcase ideas and lessons through trial and errors.',
   intro:
     'An aspired engineer from Orlando, Florida who seeks solutions for common inconviences.',
 
@@ -17,13 +17,13 @@ export const site = {
     { role: 'Security Officer, Corporal', place: 'Universal Destinations & Experiences, Orlando', dates: 'May 2019 – present' },
     { role: 'Technology Clerk', place: 'Universal Destinations & Experiences, Orlando', dates: 'Oct 2023 – Feb 2024' },
   ],
-  education: [{ degree: "Master's in Data Analytics", school: 'University of Central Florida' },
-              { degree: "Bachelor's in Computer Science", school: 'University of Central Florida' }],
+  education: [{ degree: "Master's in Data Analytics", school: 'University of Central Florida | 2023-2026' },
+              { degree: "Bachelor's in Computer Science", school: 'University of Central Florida | 2019-2022' }],
 
 
 toolbox: [
-  { section: 'Languages', tools: ['Javascript'] },
-  { section: 'Data Visualization', tools: ['Power BI', 'Tableau', 'Looker Studio', 'Microsoft Excel'] },
+  { section: 'Languages', tools: [] },
+  { section: 'Data Visualization', tools: [] },
   { section: 'Databases and Cloud', tools: ['MongoDB', 'Firestore', 'Firebase Auth', 'Firebase Storage', 'AWS'] },
   { section: 'Data practices & Machine Learning', tools: ['PySpark', 'Spark MLlib', 'scikit-learn', 'NumPy', 'ETL', 'Data modeling', 'Preprocessing', 'Exploratory analysis', 'Forecasting', 'Requirements gathering', 'Reporting documentation'] },
   { section: 'Parallel Computing', tools: ['multiprocessing', 'threading', 'mpi4py', 'Slurm'] },

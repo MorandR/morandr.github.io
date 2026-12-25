@@ -128,6 +128,30 @@ details ul { padding-bottom: 14px !important; }
 .none { padding: 40px 0; }
 .none h3 { margin-bottom: 8px; }
 
+/* Toolbox: pick a section, it drops below and its tools cascade in */
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.toolbox button { min-height: 44px; padding: 6px 16px; border: 0; border-radius: 10px; background: var(--section-tag); color: var(--ink); font: 600 16px 'Instrument Sans', sans-serif; cursor: pointer; }
+.pills button:hover { background: var(--panel); }
+.picked { margin-top: 20px; }
+.picked button { background: light-dark(#1d3fbf, #f7b917); color: light-dark(#ffffff, #0b1640); animation: jump 0.4s cubic-bezier(0.3, 1.5, 0.6, 1) backwards; }
+.picked li { animation: cascade 0.35s ease-out backwards; }
+
+/* Toolbox item colors */
+.toolbox .picked li { background: #ffffff ; color: #0b1640; }  /* box, plain text */
+.toolbox .picked li a { color: #1d3fbf; }                     /* tools that link to a project */
+/*.toolbox .picked li a:hover { background: #ffd45c; }          /* linked tool when hovered */
+
+/*Tools Usages*/
+/* List of projects that use the selected tool */
+.picked li a[aria-expanded='true'] { box-shadow: 0 0 0 3px var(--on-section); }
+.uses { margin-top: 16px; padding: 16px 18px 8px; border-radius: 12px; background: var(--section-tag); color: var(--ink); }
+.uses a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; padding: 10px 0; border-top: 1px solid var(--line); font-weight: 600; text-underline-offset: 3px; animation: cascade 0.35s ease-out backwards; }
+.uses strong { display: block; padding-bottom: 10px; }
+
+
+@keyframes jump { from { opacity: 0; transform: translateY(-60px); } }
+@keyframes cascade { from { opacity: 0; transform: translateY(-14px); } }
+
 @media (max-width: 860px) {
   .list { grid-template-columns: minmax(0, 1fr); }
   .list > nav { position: static; }

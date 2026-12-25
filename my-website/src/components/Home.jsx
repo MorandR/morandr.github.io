@@ -1,5 +1,6 @@
 import Hero from './Hero.jsx'
 import Art from './Art.jsx'
+import Toolbox from './Toolbox.jsx'
 import { projects, toolbox, monthLabel } from '../data/projects.js'
 
 const Card = ({ p }) => (
@@ -47,12 +48,7 @@ export default function Home({ site }) {
             <h2>About me</h2>
             {site.about.map((t) => <p key={t}>{t}</p>)}
             <h3>Toolbox</h3>
-                {sections.map((g) => (
-                  <div key={g.section}>
-                    <h4>{g.section}</h4>
-                    <ul className="tags">{g.tools.map((t) => <li key={t}>{t}</li>)}</ul>
-                  </div>
-                ))}          
+              <Toolbox sections={sections} />
           </div>
           <div>
             <h2>Experience</h2>

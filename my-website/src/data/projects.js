@@ -75,7 +75,7 @@ export const projects = [
       'The design calls for a dues payment to set the account to verified and record an expiration date one year later',
     ],
     tools: [
-      { name: 'JavaScript', use: 'Routing after login' },
+      { name: 'JavaScript', section: 'Languages', use: 'Routing after login' },
       { name: 'Firebase Auth', use: 'Accounts and sign-in' },
       { name: 'Firestore', use: 'User profiles and verified status' },
       { name: 'Zeffy', use: 'Dues payments' },
