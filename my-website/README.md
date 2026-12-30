@@ -9,12 +9,12 @@ You need [Node.js](https://nodejs.org) 20.19 or newer.
 Open the address it prints. Changes show up as you save.
 
 ## Make it yours
-- `src/data/site.js`: name, headline, about text, jobs, email, GitHub, LinkedIn
+- `src/data/site.js`: name, role, intro, resume and photo files, about text, jobs, education, skills, contact form ID, GitHub, LinkedIn
 - `src/data/projects.js`: one entry per project. Cards, search, filters, the sidebar and the toolbox update by themselves.
 - `src/styles.css`: colors are the variables at the top.
 - `index.html`: the browser tab title.
 
-To use a photo, put it in `public/` and add `image: 'photo.jpg'` to the project.
+To show a project photo, put it in `public/` and add `image: 'photo.jpg'` to the project.
 Optional project fields (`links`, `why`, `how`, `improve`, `details`) are hidden when missing.
 
 ## Put it online

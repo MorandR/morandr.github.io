@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import Home from './components/Home.jsx'
+import Secret from './components/Secret.jsx'
 import Projects from './components/Projects.jsx'
 import { site } from './data/site.js'
 import { projects } from './data/projects.js'
+
 
 const readHash = () => window.location.hash.slice(1)
 
@@ -28,16 +30,19 @@ export default function App() {
     <>
       <header>
         <div className="wrap">
-          <a className="name" href="#home">{site.name}</a>
+          <a className="name" href="#home"> 
+            <img src="rm-logo-favicon/favicon.ico" alt={site.name} />
+            Home
+          </a>
+          <a className="secret" href="#secret" aria-current={hash === 'secret' ? 'page' : undefined}>Secret</a>
           <nav aria-label="Main">
             <a href="#projects" aria-current={onProjects ? 'page' : undefined}>Projects</a>
-            <a href="#about">About</a>
+            <a href="#about">Experience</a>
             <a href="#contact">Contact</a>
           </nav>
         </div>
       </header>
-      <main>{onProjects ? <Projects target={project} /> : <Home site={site} />}</main>
-      <footer><div className="wrap">© {new Date().getFullYear()} {site.name}</div></footer>
+      <main>{hash === 'secret' ? <Secret /> : onProjects ? <Projects target={project} /> : <Home site={site} />}</main>      <footer><div className="wrap">© {new Date().getFullYear()} {site.name}</div></footer>
     </>
   )
 }

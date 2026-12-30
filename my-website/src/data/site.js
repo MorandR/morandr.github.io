@@ -1,35 +1,77 @@
 // Everything about YOU lives here. Edit this file and every page updates.
 export const site = {
   name: 'Richard Morand',
-  headline: 'Aiming to showcase ideas and lessons through trial and errors.',
+  role: 'Data Engineer, Orlando, Florida',
   intro:
-    'An aspired engineer from Orlando, Florida who seeks solutions for common inconviences.',
+    'I build ETL processes, data models and dashboards that turn business and theme park operations data into reporting people can act on.',
+  focus: 'Python, SQL, Power BI, Tableau, Spark, Firebase',
+  resume: '', // put your PDF in the public folder, then write 'resume.pdf'
+  photo: 'avatar-trucker-hat.png', // put a headshot in the public folder, then write 'photo.jpg'
 
   about: [
-    " I am a developer who's gained the skills and knowledge to create products to make life's inconvinences less annoying!", 
-    " I've earned a Bachelor's in Computer Science and a Master's in Data Analytics at the Uiversity of Central Florida.",
-    " My insterests are in business operations, healthcare, and finance",
-    " Throughout my projects, I'll showcase my skills at play with neat creations from electronics to web-based apps."  
-],
+    'I hold a Master of Science in Data Analytics and a Bachelor of Science in Computer Science, both from UCF. More than seven years at Universal Destinations & Experiences have given me first-hand knowledge of guest-facing operations.',
+    'I also serve as Telecommunications Chair for NSBE CFP, where I build the application forms and member login for the chapter website.',
+  ],
 
   experience: [
-    { role: 'Co-Owner and Data Engineer', place: 'Rich Bite Delights, Orlando', dates: 'May 2024 – present' },
-    { role: 'Security Officer, Corporal', place: 'Universal Destinations & Experiences, Orlando', dates: 'May 2019 – present' },
-    { role: 'Technology Clerk', place: 'Universal Destinations & Experiences, Orlando', dates: 'Oct 2023 – Feb 2024' },
+    {
+      role: 'Co-Owner and Data Engineer',
+      place: 'Rich Bite Delights',
+      dates: 'May 2024 – Present',
+      points: [
+        'Lead development of analytics products and reporting that support operations and strategic planning.',
+        'Design dashboards that track business performance and behavioral trends.',
+        'Create financial and demand forecasting models that guide inventory planning.',
+      ],
+    },
+    {
+      role: 'Security Officer, Corporal',
+      place: 'Universal Destinations & Experiences',
+      dates: 'May 2019 – Present',
+      points: [
+        'Built data models and calculated measures in Power BI and Tableau using SQL and DAX, automating metrics used in operational planning.',
+        'Led business analysis and streamlining initiatives that reduced complexity in day-to-day operations.',
+      ],
+    },
+    {
+      role: 'Technology Clerk',
+      place: 'Universal Destinations & Experiences',
+      dates: 'Oct 2023 – Feb 2024',
+      points: [
+        'Worked with stakeholders across departments to identify reporting requirements and improve workflows.',
+        'Developed data visualizations, reporting documentation and executive summaries for operational analysis.',
+      ],
+    },
   ],
-  education: [{ degree: "Master's in Data Analytics", school: 'University of Central Florida | 2023-2026' },
-              { degree: "Bachelor's in Computer Science", school: 'University of Central Florida | 2019-2022' }],
 
+  // One { } block per degree or certificate, newest first. `dates` is optional.
+  education: [
+    { degree: 'Master of Science in Data Analytics', school: 'University of Central Florida', dates: 'Dec 2026' },
+    { degree: 'Bachelor of Science in Computer Science', school: 'University of Central Florida', dates: 'May 2022' },
+  ],
 
-toolbox: [
-  { section: 'Languages', tools: [] },
-  { section: 'Data Visualization', tools: [] },
-  { section: 'Databases and Cloud', tools: ['MongoDB', 'Firestore', 'Firebase Auth', 'Firebase Storage', 'AWS'] },
-  { section: 'Data practices & Machine Learning', tools: ['PySpark', 'Spark MLlib', 'scikit-learn', 'NumPy', 'ETL', 'Data modeling', 'Preprocessing', 'Exploratory analysis', 'Forecasting', 'Requirements gathering', 'Reporting documentation'] },
-  { section: 'Parallel Computing', tools: ['multiprocessing', 'threading', 'mpi4py', 'Slurm'] },
-  { section: 'Project Tools', tools: ['GitHub', 'Monday.com', 'Notion', 'Confluence', 'SharePoint'] },
-  { section: 'Other Tools', tools: ['Postman', 'Google Colab', 'Jupyter', 'Squarespace', 'Trigger Email', 'Zeffy', 'Claude'] },
-],           
-  // Leave a value as '' and the site shows a reminder in its place.
-  contact: {email: '', github: 'https://github.com/MorandR', linkedin: 'https://linkedin.com/in/richard-morand' },
+    toolbox: [
+    { section: 'Languages', tools: ['Python', 'R', 'SQL', 'DAX', 'JavaScript', 'Excel VBA'] },
+    { section: 'BI and Reporting', tools: ['Power BI', 'Tableau', 'Data (Looker) Studio', 'Microsoft Excel'] },
+    { section: 'Databases and Cloud', tools: ['MongoDB', 'Firestore', 'Firebase Auth', 'Firebase Storage', 'AWS'] },
+    { section: 'Data and Machine Learning', tools: ['ETL', 'Data modeling', 'Preprocessing', 'Exploratory analysis', 'Forecasting', 'Requirements gathering', 'Reporting documentation', 'PySpark', 'Spark MLlib', 'scikit-learn', 'NumPy'] },
+    { section: 'Parallel Computing', tools: ['multiprocessing', 'threading', 'mpi4py', 'Slurm'] },
+    { section: 'Collaborative Tools', tools: ['GitHub', 'Monday.com', 'Notion', 'Confluence', 'SharePoint'] },
+    { section: 'Other Tools', tools: ['Postman', 'Google Colab', 'Jupyter', 'Squarespace', 'Trigger Email', 'Zeffy', 'Claude'] },
+  ],
+  // toolbox: [
+  //   { section: 'Languages', tools: ['Python', 'R', 'SQL', 'DAX', 'JavaScript', 'Excel VBA'] },
+  //   { section: 'BI and Reporting', tools: ['Power BI', 'Tableau', 'Data (Looker) Studio', 'Microsoft Excel'] },
+  //   { section: 'Databases and Cloud', tools: ['MongoDB', 'Firestore', 'Firebase Auth', 'Firebase Storage', 'AWS'] },
+  //   { section: 'Data and Machine Learning', tools: ['ETL', 'Data modeling', 'Preprocessing', 'Exploratory analysis', 'Forecasting', 'Requirements gathering', 'Reporting documentation', 'PySpark', 'Spark MLlib', 'scikit-learn', 'NumPy'] },
+  //   { section: 'Parallel Computing', tools: ['multiprocessing', 'threading', 'mpi4py', 'Slurm'] },
+  //   { section: 'Collaborative Tools', tools: ['GitHub', 'Monday.com', 'Notion', 'Confluence', 'SharePoint'] },
+  //   { section: 'Other Tools', tools: ['Postman', 'Google Colab', 'Jupyter', 'Squarespace', 'Trigger Email', 'Zeffy', 'Claude'] },
+  // ],
+
+  // Leave formId as '' to hide the contact form. To turn it on, use the code at the end of your Formspree address. For
+  //   https://formspree.io/f/abcdwxyz  it is  'abcdwxyz'
+  // Messages are forwarded to your inbox, so your email never appears on the site.
+  // github and linkedin: full addresses starting with https://
+  contact: { formId: '', github: 'https://github.com/MorandR', linkedin: 'https://www.linkedin.com/in/richard-morand' },
 }

@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import Art from './Art.jsx'
+import Media from './Media.jsx'
 import { projects, categories, monthLabel } from '../data/projects.js'
 
 const load = (k) => { try { return sessionStorage.getItem(k) || '' } catch { return '' } }
 const save = (k, v) => { try { sessionStorage.setItem(k, v) } catch { /* storage unavailable */ } }
 
 const textOf = (p) =>
-  [p.title, p.summary, p.what, p.why, monthLabel(p.date), ...p.categories, ...(p.how || []), ...p.tools.flatMap((t) => [t.name, t.use])]
+  [p.title, p.summary, p.result, p.what, p.why, monthLabel(p.date), ...p.categories, ...(p.how || []), ...p.tools.flatMap((t) => [t.name, t.use])]
     .filter(Boolean).join(' ').toLowerCase()
 
 const Block = ({ title, items, ordered }) => {
@@ -17,21 +17,23 @@ const Block = ({ title, items, ordered }) => {
 
 const Project = ({ p }) => (
   <article id={p.id}>
-    <Art project={p} />
-    <small>{monthLabel(p.date)}</small>
+    <small>{p.period || monthLabel(p.date)}</small>
     <h3>{p.title}</h3>
     <p className="lead">{p.summary}</p>
-    <ul className="tags">{p.categories.map((c) => <li key={c}>{c}</li>)}</ul>
+    <ul className="tags cats">{p.categories.map((c) => <li key={c}>{c}</li>)}</ul>
+    {p.result && <p className="result">{p.result}</p>}
     {p.links?.length > 0 && <div className="row">{p.links.map((l) => <a className="btn" key={l.url} href={l.url}>{l.label}</a>)}</div>}
+    <Media items={p.media} title={p.title} />
     <div className="body">
       <div>
         <h4>What it is</h4><p>{p.what}</p>
         {p.why && <><h4>Why I built it</h4><p>{p.why}</p></>}
         <Block title="How it works" items={p.how} ordered />
         <Block title="What I would improve" items={p.improve} />
-        {p.details && <details><summary>{p.details.title}</summary><ul>{p.details.items.map((t) => <li key={t}>{t}</li>)}</ul></details>}
+        {p.details && <Block title={p.details.title} items={p.details.items} />}
       </div>
       <aside>
+        {p.image && <img src={p.image} alt={p.title} loading="lazy" />}
         <h4>Built with</h4>
         <dl>{p.tools.map((t) => <div key={t.name}><dt>{t.name}</dt>{t.use && <dd>{t.use}</dd>}</div>)}</dl>
       </aside>
@@ -71,9 +73,14 @@ export default function Projects({ target }) {
         <div className="wrap">
           <h1>Projects</h1>
           <input id="search" type="search" aria-label="Search projects" placeholder="Search projects, skills or tools" value={query} onChange={(e) => setQuery(e.target.value)} />
-          <div className="filters" role="group" aria-label="Filter by category">
-            <button aria-pressed={!cat} onClick={() => setCat('')}>All {projects.length}</button>
-            {categories.map(([c, n]) => <button key={c} aria-pressed={cat === c} onClick={() => setCat(cat === c ? '' : c)}>{c} {n}</button>)}
+          <div className="filters">
+            <label>Category
+              <select id="filter-Category" value={cat} onChange={(e) => setCat(e.target.value)}>
+                <option value="">All</option>
+                {categories.map(([name]) => <option key={name}>{name}</option>)}
+              </select>
+            </label>
+            {(cat || query) && <button onClick={clear}>Clear</button>}
           </div>
         </div>
       </section>
@@ -86,7 +93,7 @@ export default function Projects({ target }) {
         </nav>
         <div>
           {shown.map((p) => <Project key={p.id} p={p} />)}
-          {!shown.length && <div className="none"><h3>No projects match that</h3><p>Try a different word or category.</p><button className="btn" onClick={clear}>Show all projects</button></div>}
+          {!shown.length && <div className="none"><h3>No projects match that</h3><p>Try a different word or filter.</p><button className="btn" onClick={clear}>Show all projects</button></div>}
         </div>
       </div>
     </>
