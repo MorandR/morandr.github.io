@@ -4,7 +4,7 @@ import Secret from './components/Secret.jsx'
 import Projects from './components/Projects.jsx'
 import { site } from './data/site.js'
 import { projects } from './data/projects.js'
-
+import LoanCaculator from 'loan-calculator'
 
 const readHash = () => window.location.hash.slice(1)
 
@@ -42,7 +42,20 @@ export default function App() {
           </nav>
         </div>
       </header>
-      <main>{hash === 'secret' ? <Secret /> : onProjects ? <Projects target={project} /> : <Home site={site} />}</main>      <footer><div className="wrap">© {new Date().getFullYear()} {site.name}</div></footer>
+      <main>
+        {hash === 'secret' ? <Secret /> :
+        hash === 'loan-calculator' ? <LoanCalculator /> :
+        onProjects ? <Projects target={project} /> : 
+        <Home site={site} />}
+      </main>      
+        
+      
+      <footer>
+        <div className="wrap">
+          © {new Date().getFullYear()} {site.name}
+        </div>
+      </footer>
+    
     </>
   )
 }

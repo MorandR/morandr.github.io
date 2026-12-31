@@ -1,0 +1,11 @@
+{
+  "name": "loan-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./LoanCalculator.jsx",
+  "sideEffects": ["*.css"],
+  "peerDependencies": {
+    "react": ">=18"
+  }
+}
