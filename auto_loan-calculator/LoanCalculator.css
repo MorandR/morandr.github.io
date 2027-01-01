@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap');
 
 /* Loan calculator page. Everything it needs is in this file, so it looks the same in any project. */
-.loan {
+:where(:root) {
   /* light-dark(day, night) */
   --blue: light-dark(#1d3fbf, #93abff);
   --gold: light-dark(#e9a90c, #ffcf4d);
@@ -13,6 +13,8 @@
   --panel: light-dark(#1d3fbf, #1a2f8f);
   --bright: #ffcf4d;
   --font: Manrope, 'Avenir Next', 'Segoe UI', sans-serif;
+}
+.loan {
   background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font); letter-spacing: normal; text-align: left;
 }
 /* Lets the page run edge to edge in a new Vite project, which boxes and centers everything */
@@ -37,11 +39,14 @@
 .loan form { padding-block: clamp(28px, 4vw, 48px) clamp(32px, 4vw, 52px); }
 .loan h1 { font-size: clamp(34px, 4vw, 48px); line-height: 1.05; letter-spacing: -0.03em; }
 .loan form h2 { margin: 32px 0 16px; font-size: 22px; font-weight: 500; }
-.loan .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.loan .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
 .loan .grid label { display: grid; gap: 7px; font-size: 15px; font-weight: 500; }
 .loan .grid small { font-weight: 400; line-height: 1.4; }
 .loan .grid .box { height: 50px; }
 .loan .grid .box input { font-size: 18px; }
+.loan .box:has(input:disabled) { border-style: dashed; background: none; }
+.loan .box input:disabled { color: var(--soft); -webkit-text-fill-color: var(--soft); opacity: 1; cursor: not-allowed; }
+.loan .suggest { min-height: 44px; padding: 0; border: 0; background: none; color: var(--blue); font: 500 15px var(--font); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 
 .loan fieldset { display: grid; grid-template-columns: auto 170px 150px minmax(0, 1fr) 44px; gap: 10px 14px; align-items: center; margin: 0 0 12px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; }
 .loan legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -96,7 +101,42 @@
 .loan .extra > * { background: light-dark(#fff3cf, #3a3413); }
 .loan .extra td:first-child { color: var(--ink); font-weight: 500; }
 .loan .last > * { font-weight: 600; }
+.loan .out > * { color: var(--soft); }
+.loan .out th { text-decoration: line-through; }
+.loan td input { width: 104px; height: 36px; margin: -6px -9px -6px 0; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: 400 16px var(--font); font-variant-numeric: tabular-nums; text-align: right; }
+.loan td input:focus { border-color: var(--blue); outline: 2px solid var(--blue); outline-offset: -1px; }
+.loan td input.changed { border-color: var(--blue); font-weight: 600; }
+.loan .scope { width: fit-content; max-width: 100%; margin-bottom: 12px; }
+.loan .changes { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; padding: 0; list-style: none; }
+.loan .changes li { display: flex; align-items: center; padding-left: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--tint); font-size: 15px; }
+.loan .changes b { font-weight: 600; }
+.loan .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.loan-schedule { scroll-margin-top: 72px; }
+.loan td button { min-width: 40px; height: 32px; margin: -6px 0 -6px -10px; padding: 0 8px; border: 0; border-radius: 8px; background: none; color: var(--blue); font: 500 15px var(--font); cursor: pointer; }
+.loan td button:hover { background: var(--tint); box-shadow: inset 0 0 0 1px var(--line); }
+.loan .hint { max-width: 75ch; margin: 0 0 14px; font-size: 15px; color: var(--soft); }
+.loan .hint .suggest { min-height: 0; }
+.loan .btn[aria-pressed='true'] { background: var(--blue); color: var(--bg); }
 .loan .slim { display: none; }
+.loan .new-year > * { border-top: 2px solid var(--blue); }
+.loan .share { position: relative; }
+.loan .share ul { position: absolute; right: 0; top: calc(100% + 6px); z-index: 4; width: max-content; min-width: 100%; margin: 0; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); box-shadow: 0 10px 30px rgb(10 20 60 / 0.18); list-style: none; }
+.loan .share li button { width: 100%; min-height: 44px; padding: 0 16px; border: 0; border-radius: 9px; background: none; color: var(--ink); font: 400 15px var(--font); text-align: left; cursor: pointer; }
+.loan .share li button:hover, .loan .share li button:focus-visible { background: var(--tint); color: var(--blue); }
+.loan .how { margin: 14px 0 0; border: 0; }
+.loan .how summary { width: fit-content; padding: 8px 0; color: var(--blue); font-size: 16px; font-weight: 500; cursor: pointer; }
+.loan .how ol { display: grid; gap: 8px; max-width: 68ch; margin: 6px 0 0; padding: 18px 22px 18px 42px; border-radius: 14px; background: var(--tint); }
+.loan .how b { font-weight: 600; }
+.loan .import { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 18px; }
+.loan .import .btn { position: relative; flex: none; overflow: hidden; }
+.loan .import input { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 0; cursor: pointer; }
+.loan .import label:has(:focus-visible) { outline: 2px solid var(--blue); outline-offset: 3px; }
+.loan .import p { flex: 1 1 260px; margin: 0; font-size: 15px; color: var(--soft); }
+.loan .import .suggest { min-height: 0; }
+.loan .import > button { order: 1; margin-left: auto; }
+.loan .many { max-height: 460px; margin-bottom: 14px; overflow: auto; }
+.loan tfoot > tr > * { position: sticky; bottom: 0; border-top: 2px solid var(--blue); border-bottom: 0; background: var(--tint); color: var(--ink); font-weight: 600; }
+.loan .paper { display: none; }
 .loan .fine { max-width: 60ch; margin: 20px 0 0; font-size: 14px; color: var(--soft); }
 
 @media (max-width: 1000px) {
@@ -107,7 +147,9 @@
   .loan fieldset .drop { grid-area: 2 / 3; }
 }
 @media (max-width: 860px) { .loan-panel .wrap { grid-template-columns: minmax(0, 1fr); } }
+  .loan .import p { order: 1; flex-basis: 100%; }
 @media (max-width: 620px) {
+  .loan .import p { order: 2; flex-basis: 100%; }
   .loan .grid { gap: 16px 12px; }
   .loan .grid label { font-size: 14px; }
   .loan .grid small { font-size: 13px; }
@@ -123,9 +165,50 @@
   .loan tr > :first-child { padding-left: 8px; }
   .loan tr > :last-child { padding-right: 8px; }
   .loan .sheet { margin-inline: -15px; }
+  .loan td input { width: 84px; margin-right: 0; }
+  .loan .editing tr > :nth-child(4) { display: none; }
+  .loan td button { min-width: 30px; margin-left: -6px; padding: 0 3px; font-size: 13px; }
   .loan .wide { display: none; }
   .loan .slim { display: inline; }
   .loan fieldset { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) 36px; gap: 10px 8px; }
   .loan fieldset .drop { width: 36px; }
   .loan figcaption span:last-child { margin-left: 0; }
+}
+
+/* Paper and PDF: dark on white, no buttons or boxes, every payment listed */
+@media print {
+  :root:has(.loan), .loan { color-scheme: light !important; }
+  #root:has(.loan) > :is(header, footer), .loan form, .loan .split .row, .loan .hint, .loan .scope { display: none; }
+  .loan { font-size: 11pt; }
+  .loan .wrap { width: 100%; }
+  .loan .paper { display: block; }
+  .loan .paper h1 { font-size: 22pt; }
+  .loan .paper dl { display: flex; flex-wrap: wrap; gap: 6pt 24pt; margin: 10pt 0 14pt; }
+  .loan-panel { padding: 12pt 0; border-block: 1px solid var(--line); background: none; color: var(--ink); break-inside: avoid; }
+  .loan-panel .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20pt; }
+  .loan .big { font-size: 13pt; }
+  .loan .big strong { font-size: 30pt; color: var(--blue); }
+  .loan .loan-panel dl { gap: 8pt 18pt; margin-top: 10pt; }
+  .loan dt, .loan figcaption { font-size: 9pt; color: var(--soft); }
+  .loan dd { font-size: 12pt; color: var(--ink); }
+  .loan svg { width: 100%; height: auto; }
+  .loan svg text { fill: var(--soft); }
+  .loan svg .area { display: none; }
+  .loan svg .faster { stroke: var(--blue); }
+  .loan svg .agreed { stroke: var(--soft); }
+  .loan svg .grid { stroke: var(--line); }
+  .loan svg circle { fill: var(--blue); stroke: #fff; }
+  .loan .key::before { border-top-color: var(--blue); }
+  .loan .key.without::before { border-top-color: var(--soft); }
+  .loan-schedule { padding-block: 14pt 0; }
+  .loan-schedule .split { margin-bottom: 6pt; }
+  .loan h2 { font-size: 15pt; }
+  .loan .sheet { max-height: none; margin: 0; overflow: visible; border: 0; }
+  .loan table { font-size: 9.5pt; }
+  .loan th, .loan td { padding: 3.2pt 6pt; }
+  .loan thead th, .loan tfoot > tr > * { position: static; }
+  .loan tfoot { display: table-row-group; } /* once at the end, not on every page */
+  .loan tr { break-inside: avoid; }
+  .loan .extra td:first-child, .loan .extra th { font-weight: 600; }
+  .loan .fine { margin-top: 10pt; font-size: 8.5pt; }
 }
