@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "auto-loan-calculator": "file:../auto-loan-calculator",
+    "auto-loan-calculator": "github:MorandR/New-Vehicle-Loan-Amorizartion",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

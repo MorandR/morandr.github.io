@@ -4,7 +4,7 @@ import Secret from './components/Secret.jsx'
 import Projects from './components/Projects.jsx'
 import { site } from './data/site.js'
 import { projects } from './data/projects.js'
-import LoanCalculator from '../../auto-loan-calculator/LoanCalculator.jsx'
+import LoanCalculator from 'auto-loan-calculator'
 
 // The page name from the address: /projects gives 'projects'. Old links like /#projects still work.
 const trim = (text) => text.replace(/^[#/]+|\/+$/g, '')
