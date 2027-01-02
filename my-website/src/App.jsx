@@ -4,37 +4,56 @@ import Secret from './components/Secret.jsx'
 import Projects from './components/Projects.jsx'
 import { site } from './data/site.js'
 import { projects } from './data/projects.js'
-import LoanCalculator from '../../auto_loan-calculator/LoanCalculator.jsx'
+import LoanCalculator from '../../auto-loan-calculator/LoanCalculator.jsx'
 
-const readHash = () => window.location.hash.slice(1)
+// The page name from the address: /projects gives 'projects'. Old links like /#projects still work.
+const trim = (text) => text.replace(/^[#/]+|\/+$/g, '')
+const readPage = () => trim(window.location.hash) || trim(window.location.pathname)
+const pathOf = (page) => (page && page !== 'home' ? `/${page}` : '/')
 
 export default function App() {
-  const [hash, setHash] = useState(readHash)
+  const [visit, setVisit] = useState(() => ({ page: readPage() }))
+  const { page } = visit
   useEffect(() => {
-    const on = () => setHash(readHash())
-    window.addEventListener('hashchange', on)
-    return () => window.removeEventListener('hashchange', on)
+    const show = () => {
+      const page = readPage()
+      if (window.location.hash || window.location.pathname !== pathOf(page)) window.history.replaceState(null, '', pathOf(page))
+      setVisit({ page })
+    }
+    // Links are written as #projects. Open them as /projects, without reloading.
+    const click = (e) => {
+      const link = e.target.closest('a[href^="#"]')
+      if (!link || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      e.preventDefault()
+      const next = pathOf(link.hash)
+      if (next !== window.location.pathname) window.history.pushState(null, '', next)
+      show()
+    }
+    show()
+    document.addEventListener('click', click)
+    window.addEventListener('popstate', show)
+    return () => { document.removeEventListener('click', click); window.removeEventListener('popstate', show) }
   }, [])
 
-  const project = projects.some((p) => p.id === hash) ? hash : ''
-  const onProjects = hash === 'projects' || !!project
+  const project = projects.some((p) => p.id === page) ? page : ''
+  const onProjects = page === 'projects' || !!project
 
   useEffect(() => {
     if (project) return // Projects.jsx scrolls to it
-    const el = hash && hash !== 'projects' && document.getElementById(hash)
+    const el = page && page !== 'projects' && document.getElementById(page)
     if (el) el.scrollIntoView()
     else window.scrollTo(0, 0)
-  }, [hash, project])
+  }, [visit, page, project])
 
   return (
     <>
       <header>
         <div className="wrap">
           <a className="name" href="#home"> 
-            <img src="rm-logo-favicon/favicon.ico" alt={site.name} />
+            <img src="/rm-logo-favicon/favicon.ico" alt={site.name} />
             Home
           </a>
-          <a className="secret" href="#secret" aria-current={hash === 'secret' ? 'page' : undefined}>Secret</a>
+          <a className="secret" href="#secret" aria-current={page === 'secret' ? 'page' : undefined}>Secret</a>
           <nav aria-label="Main">
             <a href="#projects" aria-current={onProjects ? 'page' : undefined}>Projects</a>
             <a href="#about">Experience</a>
@@ -43,8 +62,8 @@ export default function App() {
         </div>
       </header>
       <main>
-        {hash === 'secret' ? <Secret /> :
-        hash === 'auto-loan-calculator' ? <LoanCalculator /> :
+        {page === 'secret' ? <Secret /> :
+        page === 'auto-loan-calculator' ? <LoanCalculator /> :
         onProjects ? <Projects target={project} /> : 
         <Home site={site} />}
       </main>      

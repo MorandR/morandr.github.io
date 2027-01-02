@@ -6,7 +6,7 @@ export const site = {
     'I build ETL processes, data models and dashboards that turn business and theme park operations data into reporting people can act on.',
   focus: 'Python, SQL, Power BI, Tableau, Spark, Firebase',
   resume: '', // put your PDF in the public folder, then write 'resume.pdf'
-  photo: 'avatar-trucker-hat.png', // put a headshot in the public folder, then write 'photo.jpg'
+  photo: '/avatar-trucker-hat.png', // put a headshot in the public folder, then write 'photo.jpg'
 
   about: [
     'I hold a Master of Science in Data Analytics and a Bachelor of Science in Computer Science, both from UCF. More than seven years at Universal Destinations & Experiences have given me first-hand knowledge of guest-facing operations.',

@@ -32,9 +32,26 @@ tools: [
 
 
 */
-
+import thumbnail from '../visuals/auto-loan-calculator-thumbnail.jpg'
+import demo from '../visuals/auto-loan-calculator-demo-dark.mp4'
 
 export const projects = [
+    {
+    id: 'auto-loan',
+    preview: thumbnail,
+    featured: 0.5, // first on the home page. Use 7 to put it last
+    title: 'Auto Loan Calculator',
+    date: '2026-12',
+    summary: 'A calculator that shows how extra payments change what a car loan costs.',
+    categories: ['Web development', "Finanace"],
+    what: 'A car loan calculator with a full payment schedule. Add one-time payments or change the monthly amount to see the interest saved and the new payoff date, then print it or save it as a PDF or CSV.',
+    tools: [
+      { name: 'React', section: 'Other Tools', use: 'The page and its inputs' },
+      { name: 'JavaScript', use: 'The loan math' },
+    ],
+    media: [{ src: demo, poster: thumbnail, caption: 'A quick look at how it works' }],
+    links: [{ label: 'Open the calculator', url: '/auto-loan-calculator' }],
+  },
   {
     id: 'rich-bite-delights',
     preview: 'rich-bite-cover.jpg',

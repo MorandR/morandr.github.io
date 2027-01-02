@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "loan-calculator": "file:../vehicle_loan-calculator",
+    "auto-loan-calculator": "file:../auto-loan-calculator",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

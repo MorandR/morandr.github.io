@@ -180,7 +180,7 @@ summary { padding: 11px 0; font-weight: 500; cursor: pointer; }
 
 /* Pictures and videos on a project */
 .media { margin: 22px 0 6px; }
-.media { max-width: 640px;}
+.media { max-width: 100%;}
 .strip { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .strip figure { flex: 0 0 100%; margin: 0; scroll-snap-align: start; }
 .strip img, .strip video, .strip iframe { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; border: 0; border-radius: 12px; background: var(--tint); margin: 0; }
